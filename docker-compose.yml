@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: dss150p_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dss150p
+      POSTGRES_PASSWORD: dss150p_lab
+      POSTGRES_DB: dss150p_lab
+    ports:
+      - "5432:5432"
+    volumes:
+      - dss150p_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dss150p -d dss150p_lab"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  dss150p_pgdata:
